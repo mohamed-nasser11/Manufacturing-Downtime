@@ -37,9 +37,7 @@ project/
 ├── sql/             SQL Server scripts, run in order (01–10)
 ├── reports/figures/ charts used in the analysis and report
 ├── powerbi/         Power BI project (.pbip)
-├── presentation/    final presentation (15 and 8 slides)
 ├── docs/            project explanation and summary
-├── infographic/     one-page infographic
 ├── brand/           logo and design assets
 └── plan/            project plan
 ```
