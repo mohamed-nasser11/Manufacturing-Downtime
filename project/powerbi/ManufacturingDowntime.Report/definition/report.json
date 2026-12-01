@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "type": "SharedResources",
+      "reportVersionAtImport": {
+        "visual": "1.8.95",
+        "report": "2.0.95",
+        "page": "1.3.95"
+      }
+    },
+    "customTheme": {
+      "name": "ManufacturingDowntime_Theme.json",
+      "type": "RegisteredResources",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "2.1.0",
+        "page": "2.0.0"
+      }
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "ManufacturingDowntime_Theme.json",
+          "path": "ManufacturingDowntime_Theme.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "logo_light.png",
+          "path": "logo_light.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo_dark.png",
+          "path": "logo_dark.png",
+          "type": "Image"
+        },
+        {
+          "name": "mark.png",
+          "path": "mark.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo_badge.png",
+          "path": "logo_badge.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_home.png",
+          "path": "bg_home.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_page.png",
+          "path": "bg_page.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

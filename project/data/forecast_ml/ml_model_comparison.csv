@@ -1,0 +1,6 @@
+Model,MAE_Test,RMSE_Test,MAE_Real_38
+Overall average,23.42,28.76,18.58
+Product average,23.05,28.53,17.99
+Linear Regression,23.08,28.53,17.71
+Random Forest,23.57,28.7,17.36
+Gradient Boosting,25.71,31.73,18.5

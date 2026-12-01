@@ -1,0 +1,7 @@
+ProductID,Working_Days,Expected_Downtime_Per_Batch,Planned_Batches,Batches_If_No_Downtime,Expected_Downtime_Hours,Batches_Lost
+OR-600,26,49.3,325,624,266.8,299
+LE-600,26,36.2,373,624,224.5,251
+CO-600,26,35.0,377,624,219.4,247
+DC-600,26,33.3,395,624,218.5,229
+RB-600,26,37.7,368,624,231.0,256
+CO-2L,26,41.0,260,364,177.8,104

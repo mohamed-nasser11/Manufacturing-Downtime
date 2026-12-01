@@ -3,6 +3,15 @@
 USE ManufacturingDowntime;
 GO
 
+-- Tables from later steps that point to these tables are dropped first
+IF OBJECT_ID('mock.Fact_Downtime', 'U')            IS NOT NULL DROP TABLE mock.Fact_Downtime;
+IF OBJECT_ID('mock.Fact_Batch', 'U')               IS NOT NULL DROP TABLE mock.Fact_Batch;
+IF OBJECT_ID('dbo.Fact_Forecast', 'U')             IS NOT NULL DROP TABLE dbo.Fact_Forecast;
+IF OBJECT_ID('dbo.Fact_Forecast_ML', 'U')          IS NOT NULL DROP TABLE dbo.Fact_Forecast_ML;
+IF OBJECT_ID('dbo.Fact_Forecast_ML_30Day', 'U')    IS NOT NULL DROP TABLE dbo.Fact_Forecast_ML_30Day;
+IF OBJECT_ID('dbo.Fact_Forecast_ML_Operator', 'U') IS NOT NULL DROP TABLE dbo.Fact_Forecast_ML_Operator;
+IF OBJECT_ID('dbo.Fact_Forecast_ML_Cause', 'U')    IS NOT NULL DROP TABLE dbo.Fact_Forecast_ML_Cause;
+
 IF OBJECT_ID('dbo.Fact_Downtime', 'U')      IS NOT NULL DROP TABLE dbo.Fact_Downtime;
 IF OBJECT_ID('dbo.Fact_Batch', 'U')         IS NOT NULL DROP TABLE dbo.Fact_Batch;
 IF OBJECT_ID('dbo.Dim_Product', 'U')        IS NOT NULL DROP TABLE dbo.Dim_Product;
