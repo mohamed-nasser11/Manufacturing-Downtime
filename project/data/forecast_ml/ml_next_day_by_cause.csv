@@ -1,0 +1,13 @@
+Description,Factor_Category,Expected_Min_Next_Day
+Machine adjustment,Human,111
+Machine failure,Machine,95
+Inventory shortage,Material,85
+Batch coding error,Human,47
+Batch change,Human,43
+Other,Other,25
+Product spill,Human,22
+Calibration error,Human,21
+Label switch,Human,11
+Labeling error,Machine,10
+Conveyor belt jam,Machine,5
+Emergency stop,Machine,2

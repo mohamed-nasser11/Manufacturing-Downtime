@@ -1,0 +1,7 @@
+Forecast_Date,ProductID,Expected_Downtime_Per_Batch,Planned_Batches,Batches_If_No_Downtime,Model,Batches_Lost
+2024-09-04,OR-600,46.1,13,24,Linear Regression,11
+2024-09-04,LE-600,33.0,15,24,Linear Regression,9
+2024-09-04,CO-600,31.8,15,24,Linear Regression,9
+2024-09-04,DC-600,30.1,16,24,Linear Regression,8
+2024-09-04,RB-600,34.4,15,24,Linear Regression,9
+2024-09-04,CO-2L,37.8,10,14,Linear Regression,4
