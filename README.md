@@ -25,7 +25,7 @@ In this project I analyze historical production and downtime data from a soda bo
 2. **Analysis.** I answered the business questions in SQL and explored the data in Python: downtime causes (Pareto), operators, products, days and shifts.
 3. **Baseline forecast.** I compared three estimates of downtime per batch with leave-one-out cross-validation and kept the one with the lowest error.
 4. **Machine learning forecast.** The real data has only 38 batches over 5 production days, which is too little to train a model. I generated 3 months of mock-up history (1 Jun – 28 Aug 2024) with the same tables and patterns as the real data, trained and compared 5 models on it, and validated the best one on the 38 real batches. The mock-up data is used only for training; all analysis of past performance uses the real data.
-5. **Dashboard.** I built a Power BI report with a Home page and 5 dashboards: Executive Overview, Root Cause Analysis, Operators & Products, Forecast (next 30 days) and Batch Detail.
+5. **Dashboard.** I built a Power BI report with a Home page and 5 dashboards: Executive Overview, Root Cause Analysis, Operators & Products, Forecast: Next Day (real data) and Forecast: Next 30 Days (ML model).
 
 ## Repository Structure
 

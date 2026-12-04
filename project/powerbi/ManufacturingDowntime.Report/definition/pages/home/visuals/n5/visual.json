@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Batch Detail",
+                    "value": "Forecast: Next 30 Days",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "15pt",
@@ -43,7 +43,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "What happened to a single batch? Causes and events",
+                    "value": "How many batches can we plan for the next month?",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",

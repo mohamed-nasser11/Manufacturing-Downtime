@@ -11,7 +11,7 @@
     "tables": [
       {
         "name": "_Measures",
-        "lineageTag": "7d15c0fb-b9f9-4efc-9f23-150c515f5723",
+        "lineageTag": "ddf17801-574c-44db-8d2e-ca01f831606f",
         "columns": [
           {
             "type": "calculatedTableColumn",
@@ -22,7 +22,7 @@
             "sourceColumn": "[Hide]",
             "formatString": "0",
             "summarizeBy": "none",
-            "lineageTag": "f8fc5d83-944b-4b92-831a-be98c1acadb9",
+            "lineageTag": "401c9e77-1414-477f-8152-8f99abd62669",
             "isHidden": true
           }
         ],
@@ -42,7 +42,7 @@
             "expression": "COUNTROWS ( Fact_Batch )",
             "displayFolder": "1 Production",
             "description": "Number of batches produced.",
-            "lineageTag": "fe0eb7fb-5979-4cc5-9ba9-693e23bd0a19",
+            "lineageTag": "c6367665-2e68-405a-ae9e-58553762e3b4",
             "formatString": "#,0"
           },
           {
@@ -50,7 +50,7 @@
             "expression": "SUM ( Fact_Batch[Batch_Duration_Min] )",
             "displayFolder": "1 Production",
             "description": "Total minutes the line spent producing batches (including downtime).",
-            "lineageTag": "3b880cc1-40d7-4376-b669-d203e20487dd",
+            "lineageTag": "99571914-c5be-4f54-9a29-d194a3b6f0fd",
             "formatString": "#,0"
           },
           {
@@ -58,7 +58,7 @@
             "expression": "SUM ( Fact_Downtime[Downtime_Minutes] )",
             "displayFolder": "2 Downtime",
             "description": "Total minutes lost to downtime.",
-            "lineageTag": "7b76101a-effe-445e-9ae2-fd046ea8e771",
+            "lineageTag": "27c681d3-6da6-48d0-9336-cd02dc0ceedc",
             "formatString": "#,0"
           },
           {
@@ -66,7 +66,7 @@
             "expression": "DIVIDE ( [Downtime Min], [Production Min] )",
             "displayFolder": "2 Downtime",
             "description": "Share of production time lost to downtime.",
-            "lineageTag": "daf0c6b8-b8d2-4d3a-8770-c20be9cbba74",
+            "lineageTag": "a14609b9-1b25-4416-a22b-b09baa8933ff",
             "formatString": "0.0%"
           },
           {
@@ -74,7 +74,7 @@
             "expression": "DIVIDE ( [Downtime Min], 60 )",
             "displayFolder": "2 Downtime",
             "description": "Downtime in hours.",
-            "lineageTag": "f25dc89e-7f1f-439a-bda7-410663e14459",
+            "lineageTag": "39dd50e6-755d-4375-a7b5-2135077cd940",
             "formatString": "#,0.0"
           },
           {
@@ -82,7 +82,7 @@
             "expression": "DIVIDE (\n    SUMX ( Fact_Batch, RELATED ( Dim_Product[Min_Batch_Time] ) ),\n    [Production Min]\n)",
             "displayFolder": "1 Production",
             "description": "Standard (minimum) batch time divided by actual batch time, weighted by minutes.",
-            "lineageTag": "5bcb0b75-745e-4d54-a12b-46f1f2ac614b",
+            "lineageTag": "377d8365-022f-4764-b55b-fc076a8afd7f",
             "formatString": "0.0%"
           },
           {
@@ -90,7 +90,7 @@
             "expression": "COUNTROWS (\n    FILTER (\n        Fact_Batch,\n        Fact_Batch[Batch_Duration_Min] >= 1.5 * RELATED ( Dim_Product[Min_Batch_Time] )\n    )\n) + 0",
             "displayFolder": "1 Production",
             "description": "Batches that took 150% or more of their minimum batch time.",
-            "lineageTag": "1bf0ddef-d4a2-4a0a-92ee-05902a7ce5cc",
+            "lineageTag": "3633ac37-2b7a-4670-993f-c91e7950b0dd",
             "formatString": "#,0"
           },
           {
@@ -98,7 +98,7 @@
             "expression": "AVERAGE ( Fact_Batch[Total_Downtime_Min] )",
             "displayFolder": "2 Downtime",
             "description": "Average downtime minutes per batch.",
-            "lineageTag": "18bfb0bf-5450-4bbe-9dc4-95960edb1ef7",
+            "lineageTag": "a878af67-c448-4f1e-9937-b9f9dca55f74",
             "formatString": "#,0.0"
           },
           {
@@ -106,7 +106,7 @@
             "expression": "DIVIDE (\n    CALCULATE ( [Downtime Min], Dim_DowntimeFactor[Factor_Category] = \"Human\" ),\n    CALCULATE ( [Downtime Min], REMOVEFILTERS ( Dim_DowntimeFactor ) )\n)",
             "displayFolder": "2 Downtime",
             "description": "Share of downtime caused by operator (human) errors.",
-            "lineageTag": "239b6104-94c0-4687-803b-472edda4c918",
+            "lineageTag": "3443647a-459a-4a83-99d4-f63c1cd3a550",
             "formatString": "0.0%"
           },
           {
@@ -114,7 +114,7 @@
             "expression": "VAR CurrentMin =\n    CALCULATE ( [Downtime Min], REMOVEFILTERS ( Dim_DowntimeFactor[Factor_Category] ) )\nVAR CauseRank =\n    RANKX (\n        CALCULATETABLE ( VALUES ( Dim_DowntimeFactor[Description] ), ALLSELECTED ( Dim_DowntimeFactor ) ),\n        CALCULATE ( [Downtime Min], REMOVEFILTERS ( Dim_DowntimeFactor[Factor_Category] ) ),\n        CurrentMin,\n        DESC\n    )\nRETURN\n    IF ( CauseRank <= 5, [Downtime Min] )",
             "displayFolder": "2 Downtime",
             "description": "Downtime minutes, shown only for the 5 biggest causes.",
-            "lineageTag": "a4f1ddbb-9569-41e8-b77f-71d849610e7f",
+            "lineageTag": "52503459-7cea-4575-af5a-5829a8f91216",
             "formatString": "#,0"
           },
           {
@@ -122,7 +122,7 @@
             "expression": "VAR Causes =\n    ADDCOLUMNS ( ALLSELECTED ( Dim_DowntimeFactor[Description] ), \"@Min\", [Downtime Min] )\nRETURN\n    DIVIDE ( SUMX ( TOPN ( 5, Causes, [@Min], DESC ), [@Min] ), SUMX ( Causes, [@Min] ) )",
             "displayFolder": "2 Downtime",
             "description": "Share of all downtime that comes from the 5 biggest causes.",
-            "lineageTag": "c48bb365-a864-45ce-a6e5-20694eb0f64e",
+            "lineageTag": "42a0883a-0826-4521-8e91-a3535ed5ce98",
             "formatString": "0.0%"
           },
           {
@@ -130,29 +130,95 @@
             "expression": "VAR CurrentMin =\n    CALCULATE ( [Downtime Min], REMOVEFILTERS ( Dim_DowntimeFactor[Factor_Category] ) )\nVAR Causes =\n    CALCULATETABLE (\n        ADDCOLUMNS ( VALUES ( Dim_DowntimeFactor[Description] ), \"@Min\", [Downtime Min] ),\n        ALLSELECTED ( Dim_DowntimeFactor )\n    )\nRETURN\n    IF (\n        NOT ISBLANK ( CurrentMin ),\n        DIVIDE ( SUMX ( FILTER ( Causes, [@Min] >= CurrentMin ), [@Min] ), SUMX ( Causes, [@Min] ) )\n    )",
             "displayFolder": "2 Downtime",
             "description": "Pareto: running share of downtime from the biggest cause down to this one.",
-            "lineageTag": "7ba00e31-dae4-4b1b-a7a9-828b99498ed9",
+            "lineageTag": "7ea0905f-6627-40db-8fc1-29432fa2892f",
             "formatString": "0.0%"
           },
           {
-            "name": "Batch Product",
-            "expression": "SELECTEDVALUE ( Fact_Batch[ProductID], \"All products\" )",
-            "displayFolder": "4 Batch detail",
-            "description": "Product of the selected batch.",
-            "lineageTag": "bfc7d127-f363-4fa0-abe9-5e17fce60e74"
+            "name": "On-time Batches",
+            "expression": "[Total Batches] - [Late Batches]",
+            "displayFolder": "1 Production",
+            "description": "Batches that finished under 150% of their minimum batch time.",
+            "lineageTag": "c05f4faf-f62f-4475-8a51-2dc6b0345701",
+            "formatString": "#,0"
           },
           {
-            "name": "Batch Operator",
-            "expression": "VAR Op = SELECTEDVALUE ( Fact_Batch[OperatorID] )\nRETURN\n    IF (\n        ISBLANK ( Op ),\n        \"All operators\",\n        LOOKUPVALUE ( Dim_Operator[Operator_Name], Dim_Operator[OperatorID], Op )\n    )",
-            "displayFolder": "4 Batch detail",
-            "description": "Operator of the selected batch.",
-            "lineageTag": "668064c7-b3fd-4ecb-b2d8-8b919095631c"
+            "name": "Human Error per Batch",
+            "expression": "DIVIDE ( [Human Error Min], [Total Batches] )",
+            "displayFolder": "2 Downtime",
+            "description": "Operator (human) error minutes per batch.",
+            "lineageTag": "437a0d9e-7d04-46ba-b254-3e2a1df737ac",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "ND Downtime per Batch",
+            "expression": "VAR PlanProduct = SELECTEDVALUE ( Dim_Product[ProductID], \"CO-600\" )\nRETURN\n    CALCULATE (\n        AVERAGE ( Fact_Forecast[Expected_Downtime_Per_Batch] ),\n        REMOVEFILTERS ( Dim_Product ),\n        Fact_Forecast[ProductID] = PlanProduct\n    ) * ( 1 - [Reduction Target] )",
+            "displayFolder": "3 Forecast next day",
+            "description": "Forecast downtime minutes per batch tomorrow, from the 38 real batches (after the reduction target).",
+            "lineageTag": "6e7bfa59-aa11-442d-915e-58292b6b0938",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "ND Planned Batches",
+            "expression": "INT ( DIVIDE ( [Available Minutes], [Plan Min Batch Time] + [ND Downtime per Batch] ) )",
+            "displayFolder": "3 Forecast next day",
+            "description": "Batches we can plan tomorrow = available minutes / (min batch time + expected downtime).",
+            "lineageTag": "6fb6f997-b57b-4e22-955c-414dfdd8ac5f",
+            "formatString": "#,0"
+          },
+          {
+            "name": "ND Batches Lost",
+            "expression": "[Batches If No Downtime] - [ND Planned Batches]",
+            "displayFolder": "3 Forecast next day",
+            "description": "Batches lost to downtime tomorrow.",
+            "lineageTag": "7df830a8-b423-4ce8-a630-8eedb3aff9c3",
+            "formatString": "#,0"
+          },
+          {
+            "name": "ND Downtime Hours",
+            "expression": "ROUND ( [ND Planned Batches] * [ND Downtime per Batch] / 60, 1 )",
+            "displayFolder": "3 Forecast next day",
+            "description": "Hours of downtime expected tomorrow.",
+            "lineageTag": "473ee801-6f31-42bf-80cd-f3f0933446f6",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "ND Planned by Product",
+            "expression": "VAR Avail = [Available Minutes]\nVAR Cut = [Reduction Target]\nRETURN\n    SUMX (\n        VALUES ( Dim_Product[ProductID] ),\n        VAR MinTime = CALCULATE ( MAX ( Dim_Product[Min_Batch_Time] ) )\n        VAR Dt = CALCULATE ( AVERAGE ( Fact_Forecast[Expected_Downtime_Per_Batch] ) )\n        RETURN IF ( NOT ISBLANK ( Dt ), INT ( DIVIDE ( Avail, MinTime + Dt * ( 1 - Cut ) ) ) )\n    )",
+            "displayFolder": "3 Forecast next day",
+            "description": "Batches we can plan tomorrow for each product.",
+            "lineageTag": "be20f628-41c0-405d-9f8c-69d3801b80e0",
+            "formatString": "#,0"
+          },
+          {
+            "name": "ND No-Downtime by Product",
+            "expression": "VAR Avail = [Available Minutes]\nRETURN\n    SUMX (\n        VALUES ( Dim_Product[ProductID] ),\n        VAR MinTime = CALCULATE ( MAX ( Dim_Product[Min_Batch_Time] ) )\n        RETURN IF ( NOT ISBLANK ( CALCULATE ( COUNTROWS ( Fact_Forecast ) ) ), INT ( DIVIDE ( Avail, MinTime ) ) )\n    )",
+            "displayFolder": "3 Forecast next day",
+            "description": "Batches each product could make tomorrow with zero downtime.",
+            "lineageTag": "788f845d-164d-4f47-aee6-badbfb1f5c62",
+            "formatString": "#,0"
+          },
+          {
+            "name": "ND Downtime by Cause",
+            "expression": "VAR PerBatch =\n    DIVIDE (\n        CALCULATE ( [Downtime Min], ALL ( Fact_Batch ), ALL ( Dim_Product ), ALL ( Dim_Operator ), ALL ( Dim_Date ) ),\n        CALCULATE ( [Total Batches], ALL ( Fact_Batch ), ALL ( Dim_Product ), ALL ( Dim_Operator ), ALL ( Dim_Date ) )\n    )\nRETURN\n    ROUND ( PerBatch * ( 1 - [Reduction Target] ) * [ND Planned Batches], 0 )",
+            "displayFolder": "3 Forecast next day",
+            "description": "Expected downtime minutes tomorrow for each cause = its real minutes per batch x planned batches.",
+            "lineageTag": "e2d5df63-85db-47db-a661-219e7f428f71",
+            "formatString": "#,0"
+          },
+          {
+            "name": "ND Planned by Operator",
+            "expression": "VAR OperatorAvg =\n    CALCULATE ( [Avg Downtime per Batch], REMOVEFILTERS ( Dim_Product ), REMOVEFILTERS ( Dim_Date ) )\nRETURN\n    IF (\n        NOT ISBLANK ( OperatorAvg ),\n        INT ( DIVIDE ( [Available Minutes], [Plan Min Batch Time] + OperatorAvg * ( 1 - [Reduction Target] ) ) )\n    )",
+            "displayFolder": "3 Forecast next day",
+            "description": "Batches we can plan tomorrow if this operator runs the line (their real average downtime per batch).",
+            "lineageTag": "db91f47f-6cf6-4f9d-8bf0-3026a3ba2da8",
+            "formatString": "#,0"
           },
           {
             "name": "Available Minutes",
             "expression": "SELECTEDVALUE ( 'Available Hours'[Available Hours], 24 ) * 60",
             "displayFolder": "3 Forecast",
             "description": "Production minutes available per day (what-if, default 24 hours).",
-            "lineageTag": "a1093857-c8d5-44c8-a474-c546632bda28",
+            "lineageTag": "8eb774bf-2929-450a-9d02-dfe19cffa0a5",
             "formatString": "#,0"
           },
           {
@@ -160,7 +226,7 @@
             "expression": "SELECTEDVALUE ( 'Downtime Reduction'[Reduction %], 0 ) / 100",
             "displayFolder": "3 Forecast",
             "description": "What-if: how much downtime we plan to remove (default 0%).",
-            "lineageTag": "8dcf0c1b-1254-4b03-9cc7-24a34f0af7ff",
+            "lineageTag": "e405ce55-cb25-47ef-ad9a-496231b60c8e",
             "formatString": "0%"
           },
           {
@@ -168,7 +234,7 @@
             "expression": "VAR PlanProduct = SELECTEDVALUE ( Dim_Product[ProductID], \"CO-600\" )\nRETURN\n    CALCULATE (\n        AVERAGE ( Fact_Forecast_ML[Expected_Downtime_Per_Batch] ),\n        REMOVEFILTERS ( Dim_Product ),\n        Fact_Forecast_ML[ProductID] = PlanProduct\n    )",
             "displayFolder": "3 Forecast",
             "description": "Machine learning forecast of downtime minutes per batch tomorrow for the planned product.",
-            "lineageTag": "fb0ee4ea-50b8-4e3c-a1d4-7d04f0589fc5",
+            "lineageTag": "c6a14af7-9335-4b24-82ef-006625b869f4",
             "formatString": "#,0.0"
           },
           {
@@ -176,7 +242,7 @@
             "expression": "[ML Downtime per Batch] * ( 1 - [Reduction Target] )",
             "displayFolder": "3 Forecast",
             "description": "Forecast downtime minutes per batch for tomorrow.",
-            "lineageTag": "6f99412c-5550-41a8-a54b-51b3db0aed92",
+            "lineageTag": "9aaaaaa6-1cdb-404f-b6af-aff202f0c97a",
             "formatString": "#,0.0"
           },
           {
@@ -184,7 +250,7 @@
             "expression": "VAR PlanProduct = SELECTEDVALUE ( Dim_Product[ProductID], \"CO-600\" )\nRETURN\n    LOOKUPVALUE ( Dim_Product[Min_Batch_Time], Dim_Product[ProductID], PlanProduct )",
             "displayFolder": "3 Forecast",
             "description": "Minimum batch time of the product planned for tomorrow (CO-600 if none is selected).",
-            "lineageTag": "23d0baa7-ddae-4d12-9f20-9bcc2469657c",
+            "lineageTag": "a58a9580-1eeb-4ec1-a287-407f6fb53270",
             "formatString": "#,0"
           },
           {
@@ -192,7 +258,7 @@
             "expression": "INT ( DIVIDE ( [Available Minutes], [Plan Min Batch Time] + [Expected Downtime per Batch] ) )",
             "displayFolder": "3 Forecast",
             "description": "Batches we can plan tomorrow = available minutes / (min batch time + expected downtime).",
-            "lineageTag": "9bd9b31e-5123-46e8-8831-21a8fe33f21a",
+            "lineageTag": "871cb6b0-2efe-4636-a594-b90093013df8",
             "formatString": "#,0"
           },
           {
@@ -200,7 +266,7 @@
             "expression": "INT ( DIVIDE ( [Available Minutes], [Plan Min Batch Time] ) )",
             "displayFolder": "3 Forecast",
             "description": "Batches the line could make with zero downtime.",
-            "lineageTag": "ff9e8e56-6ae0-47bd-94ac-b8dbf98e57c1",
+            "lineageTag": "7ed5f6db-62ef-4d48-9e32-8b977d387611",
             "formatString": "#,0"
           },
           {
@@ -208,7 +274,7 @@
             "expression": "[Batches If No Downtime] - [Planned Batches]",
             "displayFolder": "3 Forecast",
             "description": "Batches lost to downtime tomorrow.",
-            "lineageTag": "5a117507-3618-474a-81df-ba534d3435c0",
+            "lineageTag": "c3000dd2-5d54-4a66-bda0-cbc4ec8304a7",
             "formatString": "#,0"
           },
           {
@@ -216,7 +282,7 @@
             "expression": "ROUND ( [Planned Batches] * [Expected Downtime per Batch], 0 )",
             "displayFolder": "3 Forecast",
             "description": "Total downtime minutes expected tomorrow.",
-            "lineageTag": "bcfd901a-d51c-436d-968f-bcf347f9a4b6",
+            "lineageTag": "fd560709-8d3b-4ebb-a0c8-bddb30898523",
             "formatString": "#,0"
           },
           {
@@ -224,7 +290,7 @@
             "expression": "VAR PerBatch =\n    DIVIDE (\n        CALCULATE ( [Downtime Min], ALL ( Fact_Batch ), ALL ( Dim_Product ), ALL ( Dim_Operator ), ALL ( Dim_Date ) ),\n        CALCULATE ( [Total Batches], ALL ( Fact_Batch ), ALL ( Dim_Product ), ALL ( Dim_Operator ), ALL ( Dim_Date ) )\n    )\nRETURN\n    ROUND ( PerBatch * ( 1 - [Reduction Target] ) * [Planned Batches 30 Days] / 60, 0 )",
             "displayFolder": "3 Forecast",
             "description": "Expected downtime hours in the next 30 days for each cause = its historical minutes per batch x planned batches.",
-            "lineageTag": "b5e1ac84-9a9b-4f94-8502-fc67774533e4",
+            "lineageTag": "9e131346-e75b-4e42-8aac-4edc276566fd",
             "formatString": "#,0"
           },
           {
@@ -232,7 +298,7 @@
             "expression": "VAR OperatorML =\n    AVERAGE ( Fact_Forecast_ML_Operator[Expected_Downtime_Per_Batch] )\nVAR Expected = OperatorML * ( 1 - [Reduction Target] )\nRETURN\n    INT ( DIVIDE ( [Available Minutes], [Plan Min Batch Time] + Expected ) )",
             "displayFolder": "3 Forecast",
             "description": "Batches the line can make tomorrow if this operator runs it (machine learning forecast for that operator).",
-            "lineageTag": "af9cdaa1-651b-47e2-a7c0-1da81d1fcf34",
+            "lineageTag": "faa246f2-fba3-4eb7-bad3-3b68e61bd79d",
             "formatString": "#,0"
           },
           {
@@ -240,15 +306,15 @@
             "expression": "VAR PlanProduct = SELECTEDVALUE ( Dim_Product[ProductID], \"CO-600\" )\nRETURN\n    CALCULATE (\n        AVERAGE ( Fact_Forecast_ML_30Day[Expected_Downtime_Per_Batch] ),\n        REMOVEFILTERS ( Dim_Product ),\n        Fact_Forecast_ML_30Day[ProductID] = PlanProduct\n    ) * ( 1 - [Reduction Target] )",
             "displayFolder": "3 Forecast",
             "description": "Machine learning forecast of downtime minutes per batch over the next 30 days (after the reduction target).",
-            "lineageTag": "e696d5ac-a9a7-4156-b11c-8252bb0ab41a",
+            "lineageTag": "65b90249-3f8f-4abc-99e7-b978a427bc35",
             "formatString": "#,0.0"
           },
           {
             "name": "Planned Batches 30 Days",
-            "expression": "VAR PlanProduct = SELECTEDVALUE ( Dim_Product[ProductID], \"CO-600\" )\nVAR MinTime = [Plan Min Batch Time]\nVAR Avail = [Available Minutes]\nVAR Cut = [Reduction Target]\nRETURN\n    CALCULATE (\n        SUMX (\n            VALUES ( Fact_Forecast_ML_30Day[Forecast_Date] ),\n            INT ( DIVIDE ( Avail, MinTime + CALCULATE ( AVERAGE ( Fact_Forecast_ML_30Day[Expected_Downtime_Per_Batch] ) ) * ( 1 - Cut ) ) )\n        ),\n        REMOVEFILTERS ( Dim_Product ),\n        Fact_Forecast_ML_30Day[ProductID] = PlanProduct\n    )",
+            "expression": "VAR PlanProduct = SELECTEDVALUE ( Dim_Product[ProductID], \"CO-600\" )\nVAR MinTime = [Plan Min Batch Time]\nVAR Avail = [Available Minutes]\nVAR Cut = [Reduction Target]\nVAR IsDefault = Avail = 1440 && Cut = 0\nRETURN\n    CALCULATE (\n        SUMX (\n            VALUES ( Fact_Forecast_ML_30Day[Forecast_Date] ),\n            IF (\n                IsDefault,\n                CALCULATE ( SUM ( Fact_Forecast_ML_30Day[Planned_Batches] ) ),\n                INT ( DIVIDE ( Avail, MinTime + CALCULATE ( AVERAGE ( Fact_Forecast_ML_30Day[Expected_Downtime_Per_Batch] ) ) * ( 1 - Cut ) ) )\n            )\n        ),\n        REMOVEFILTERS ( Dim_Product ),\n        Fact_Forecast_ML_30Day[ProductID] = PlanProduct\n    )",
             "displayFolder": "3 Forecast",
-            "description": "Batches the line can make in the next 30 days: each working day = available minutes / (min batch time + forecast downtime).",
-            "lineageTag": "9bf8004e-cb44-4bd6-8f6a-bcab579614cf",
+            "description": "Batches the line can make in the next 30 days. At 24 h and 0% target it is the Python simulation; otherwise each working day = available minutes / (min batch time + forecast downtime).",
+            "lineageTag": "8afb8e40-1bbc-47a7-ad4e-8398b6168056",
             "formatString": "#,0"
           },
           {
@@ -256,7 +322,7 @@
             "expression": "CALCULATE ( DISTINCTCOUNT ( Fact_Forecast_ML_30Day[Forecast_Date] ), REMOVEFILTERS ( Dim_Product ) )",
             "displayFolder": "3 Forecast",
             "description": "Working days in the next 30 days (Sundays off).",
-            "lineageTag": "e1dfad19-b704-421b-964b-113d7d53dbcf",
+            "lineageTag": "0395ab95-6df0-4772-ba60-3732f4d54f2b",
             "formatString": "#,0"
           },
           {
@@ -264,7 +330,7 @@
             "expression": "[Working Days 30 Days] * INT ( DIVIDE ( [Available Minutes], [Plan Min Batch Time] ) )",
             "displayFolder": "3 Forecast",
             "description": "Batches the line could make in the next 30 days with zero downtime.",
-            "lineageTag": "695455e2-9773-4bd7-89b9-60a0613eb23c",
+            "lineageTag": "d1ef388e-7095-4cd1-b497-8146764e2e0a",
             "formatString": "#,0"
           },
           {
@@ -272,15 +338,15 @@
             "expression": "[No-Downtime Batches 30 Days] - [Planned Batches 30 Days]",
             "displayFolder": "3 Forecast",
             "description": "Batches lost to downtime in the next 30 days.",
-            "lineageTag": "74695326-e146-4560-84e7-1d0e628a3efb",
+            "lineageTag": "5219bf97-7e2e-43ae-aaca-001306053e4b",
             "formatString": "#,0"
           },
           {
             "name": "Downtime Hours 30 Days",
-            "expression": "ROUND ( [Planned Batches 30 Days] * [Downtime per Batch 30 Days] / 60, 0 )",
+            "expression": "VAR PlanProduct = SELECTEDVALUE ( Dim_Product[ProductID], \"CO-600\" )\nRETURN\n    IF (\n        [Available Minutes] = 1440 && [Reduction Target] = 0,\n        ROUND ( CALCULATE ( SUM ( Fact_Forecast_ML_30Day[Expected_Downtime_Day] ), REMOVEFILTERS ( Dim_Product ), Fact_Forecast_ML_30Day[ProductID] = PlanProduct ) / 60, 0 ),\n        ROUND ( [Planned Batches 30 Days] * [Downtime per Batch 30 Days] / 60, 0 )\n    )",
             "displayFolder": "3 Forecast",
             "description": "Hours of downtime expected in the next 30 days.",
-            "lineageTag": "8b4dddd2-8d1f-41f7-83e6-5fad94e481f8",
+            "lineageTag": "d0bfd683-9e85-44d5-9402-03815e881a60",
             "formatString": "#,0"
           },
           {
@@ -288,7 +354,7 @@
             "expression": "VAR OperatorML =\n    AVERAGE ( Fact_Forecast_ML_Operator[Expected_Downtime_Per_Batch] )\nVAR Expected = OperatorML * ( 1 - [Reduction Target] )\nRETURN\n    [Working Days 30 Days] * INT ( DIVIDE ( [Available Minutes], [Plan Min Batch Time] + Expected ) )",
             "displayFolder": "3 Forecast",
             "description": "Batches in the next 30 days if this operator runs the line (machine learning forecast for that operator).",
-            "lineageTag": "be6d73da-a944-48e1-9f54-7c914f5e37de",
+            "lineageTag": "acf19934-01c2-4cfd-9936-04d3364c3700",
             "formatString": "#,0"
           },
           {
@@ -296,7 +362,7 @@
             "expression": "AVERAGE ( ML_Model_Comparison[MAE_Test] )",
             "displayFolder": "3 Forecast",
             "description": "Average error in minutes per batch on the last 4 weeks of history (lower is better).",
-            "lineageTag": "2b12bb7b-5840-4c0d-88a4-efae23b7c68a",
+            "lineageTag": "896c52df-591b-4c99-a522-f856bc0cbdea",
             "formatString": "#,0.0"
           },
           {
@@ -304,7 +370,7 @@
             "expression": "AVERAGE ( ML_Model_Comparison[MAE_Real_38] )",
             "displayFolder": "3 Forecast",
             "description": "Average error in minutes per batch on the 38 real batches.",
-            "lineageTag": "fa38799e-7d42-4abe-b848-f754575dcd26",
+            "lineageTag": "9cdb36db-9ae6-4a0a-b694-31d803297c80",
             "formatString": "#,0.0"
           },
           {
@@ -312,14 +378,14 @@
             "expression": "IF ( SELECTEDVALUE ( ML_Model_Comparison[Is_Best] ), \"#0A2A5E\", \"#9CC8FF\" )",
             "displayFolder": "5 Colors",
             "description": "Dark blue for the model used in the forecast.",
-            "lineageTag": "34001f1f-ad3b-4494-be5b-3b95b1b23742"
+            "lineageTag": "cfabcd8c-10e0-4ee7-ad39-b4d6725e76da"
           },
           {
             "name": "Human Error Min",
             "expression": "CALCULATE ( [Downtime Min], KEEPFILTERS ( Dim_DowntimeFactor[Factor_Category] = \"Human\" ) )",
             "displayFolder": "2 Downtime",
             "description": "Downtime minutes from operator (human) errors only.",
-            "lineageTag": "7918e3bb-abe8-4644-b2ee-3dc74c4c6769",
+            "lineageTag": "4f641323-f5fb-4216-bcb7-691289b346d4",
             "formatString": "#,0"
           },
           {
@@ -327,69 +393,76 @@
             "expression": "SWITCH (\n    SELECTEDVALUE ( Dim_DowntimeFactor[Factor_Category] ),\n    \"Human\", \"#0B3C8C\",\n    \"Machine\", \"#2F7FE6\",\n    \"Material\", \"#7CC4FA\",\n    \"#C5CED9\"\n)",
             "displayFolder": "5 Colors",
             "description": "Bar colour for each downtime category (shades of blue, grey for Other).",
-            "lineageTag": "7dbea845-e64e-4778-87d5-704472fa7a93"
+            "lineageTag": "2798754f-f28c-4f34-8677-bd22471c95a1"
           },
           {
             "name": "Color Operator Efficiency",
             "expression": "IF (\n    [Line Efficiency] = MINX ( ALLSELECTED ( Dim_Operator[Operator_Name] ), [Line Efficiency] ),\n    \"#E5484D\",\n    \"#2F7FE6\"\n)",
             "displayFolder": "5 Colors",
             "description": "Bar colour: red for the operator with the lowest efficiency.",
-            "lineageTag": "9d38e337-9311-41e9-8bf4-235b52879ba5"
+            "lineageTag": "a5038926-1d29-4ca4-85a4-c12b44ceddad"
           },
           {
             "name": "Color Operator Downtime",
             "expression": "IF (\n    [Avg Downtime per Batch] = MAXX ( ALLSELECTED ( Dim_Operator[Operator_Name] ), [Avg Downtime per Batch] ),\n    \"#E5484D\",\n    \"#2F7FE6\"\n)",
             "displayFolder": "5 Colors",
             "description": "Bar colour: red for the operator with the most downtime per batch.",
-            "lineageTag": "68f85ab1-bf29-473c-82cb-42395836e78a"
+            "lineageTag": "39976dd0-09b2-45fa-a674-475102515086"
           },
           {
             "name": "Color Product Efficiency",
             "expression": "IF (\n    [Line Efficiency] = MINX ( ALLSELECTED ( Dim_Product[ProductID] ), [Line Efficiency] ),\n    \"#E5484D\",\n    \"#2F7FE6\"\n)",
             "displayFolder": "5 Colors",
             "description": "Bar colour: red for the product with the lowest efficiency.",
-            "lineageTag": "aff974b3-68d1-4c4e-b30a-a9b41017480a"
+            "lineageTag": "d5313e4f-086b-4ea2-bf71-631a9ba90c59"
+          },
+          {
+            "name": "Color Operator Human Error",
+            "expression": "IF (\n    [Human Error per Batch] = MAXX ( ALLSELECTED ( Dim_Operator[Operator_Name] ), [Human Error per Batch] ),\n    \"#E5484D\",\n    \"#2F7FE6\"\n)",
+            "displayFolder": "5 Colors",
+            "description": "Bar colour: red for the operator with the most human-error minutes per batch.",
+            "lineageTag": "c363ba31-9332-4379-954a-a993c1bb7d59"
           },
           {
             "name": "Color Shift Downtime",
             "expression": "IF (\n    [Avg Downtime per Batch] = MAXX ( ALLSELECTED ( Dim_Operator[Shift] ), [Avg Downtime per Batch] ),\n    \"#E5484D\",\n    \"#2F7FE6\"\n)",
             "displayFolder": "5 Colors",
             "description": "Bar colour: red for the shift with the most downtime per batch.",
-            "lineageTag": "74900bef-eecf-4877-a71b-5c82a06ceb46"
+            "lineageTag": "c78af83a-9436-4244-94c0-46b6d961d40e"
           }
         ]
       },
       {
         "name": "Dim_Product",
-        "lineageTag": "38ca76a3-b14a-40fd-bb25-f685d818b9e4",
+        "lineageTag": "26270d51-6a94-42f5-9dcc-7f358268a1b5",
         "columns": [
           {
             "name": "ProductID",
             "dataType": "string",
             "sourceColumn": "ProductID",
             "summarizeBy": "none",
-            "lineageTag": "4f030925-8520-4767-9979-c369fb39e5e2"
+            "lineageTag": "c7c519a9-1d45-4c9f-9a04-b2d40e36a880"
           },
           {
             "name": "Flavor",
             "dataType": "string",
             "sourceColumn": "Flavor",
             "summarizeBy": "none",
-            "lineageTag": "73fc2caf-05a3-4b99-a13a-64e2d572a71e"
+            "lineageTag": "2c5c7515-be8a-4d8f-adc0-f09e345cafef"
           },
           {
             "name": "Size",
             "dataType": "string",
             "sourceColumn": "Size",
             "summarizeBy": "none",
-            "lineageTag": "6271d47e-fd3a-4c0b-9d3f-35e8fadb38c1"
+            "lineageTag": "f434ad63-2ec4-4fb9-8b82-6cc6c0fc1f8a"
           },
           {
             "name": "Size_ml",
             "dataType": "int64",
             "sourceColumn": "Size_ml",
             "summarizeBy": "none",
-            "lineageTag": "51601573-d2b7-4450-96f8-30ffcf9aa6f1",
+            "lineageTag": "17feff97-5516-4c60-84cd-5d90d342c7ae",
             "formatString": "0"
           },
           {
@@ -397,7 +470,7 @@
             "dataType": "int64",
             "sourceColumn": "Min_Batch_Time",
             "summarizeBy": "none",
-            "lineageTag": "60f0923d-1db5-4604-9c38-f8b603fb52eb",
+            "lineageTag": "c00d0614-2d64-453b-b710-ef399e45cbeb",
             "formatString": "0"
           }
         ],
@@ -414,14 +487,14 @@
       },
       {
         "name": "Dim_Operator",
-        "lineageTag": "c6f82716-fa51-41a6-8f08-58dc048ea87d",
+        "lineageTag": "731f882d-1234-45c7-9a17-febb53ee72af",
         "columns": [
           {
             "name": "OperatorID",
             "dataType": "int64",
             "sourceColumn": "OperatorID",
             "summarizeBy": "none",
-            "lineageTag": "e356b925-d397-4fa3-89c5-1ad72256e2ec",
+            "lineageTag": "8bf3f710-9544-4ac5-b13a-42692f8b3d28",
             "formatString": "0",
             "isHidden": true
           },
@@ -430,14 +503,14 @@
             "dataType": "string",
             "sourceColumn": "Operator_Name",
             "summarizeBy": "none",
-            "lineageTag": "1efa3f0c-0c4e-43c7-b24f-d4de3ce23820"
+            "lineageTag": "f9ccd3f8-cc2f-4e4d-8cfe-633486890d58"
           },
           {
             "name": "Shift",
             "dataType": "string",
             "sourceColumn": "Shift",
             "summarizeBy": "none",
-            "lineageTag": "8ad48a9a-23cd-467e-a9fc-71af35243cf8"
+            "lineageTag": "710709c2-1425-4c00-8270-d59d0f4461fd"
           }
         ],
         "partitions": [
@@ -453,14 +526,14 @@
       },
       {
         "name": "Dim_DowntimeFactor",
-        "lineageTag": "8260f147-d572-43b3-a43b-091d1faa646d",
+        "lineageTag": "4bd73ed9-9262-4a7d-82ba-6ef95eef6670",
         "columns": [
           {
             "name": "FactorID",
             "dataType": "int64",
             "sourceColumn": "FactorID",
             "summarizeBy": "none",
-            "lineageTag": "b1637b89-91e9-4811-8730-32df067ab74f",
+            "lineageTag": "5fecf89d-9b6f-468a-9c96-e15a7b1cf46a",
             "formatString": "0",
             "isHidden": true
           },
@@ -469,21 +542,21 @@
             "dataType": "string",
             "sourceColumn": "Description",
             "summarizeBy": "none",
-            "lineageTag": "2d3b98b4-41e0-40c7-8aa6-094138027673"
+            "lineageTag": "83e103e2-0286-46c9-bd2d-13276e5428b0"
           },
           {
             "name": "Operator_Error",
             "dataType": "string",
             "sourceColumn": "Operator_Error",
             "summarizeBy": "none",
-            "lineageTag": "a981b100-34fc-4aad-9985-8ea231745f68"
+            "lineageTag": "f912c134-672f-46fd-aac7-6e5eca3c0594"
           },
           {
             "name": "Factor_Category",
             "dataType": "string",
             "sourceColumn": "Factor_Category",
             "summarizeBy": "none",
-            "lineageTag": "5ac52b23-dab6-4f3f-ab86-f60547975bb3"
+            "lineageTag": "51672d3f-5b78-4e6f-ad18-8fb09da57f9c"
           }
         ],
         "partitions": [
@@ -499,14 +572,14 @@
       },
       {
         "name": "Dim_Date",
-        "lineageTag": "b0022f71-ebfe-4937-b31e-ec94e7e9b852",
+        "lineageTag": "0d46e62d-d6ee-4528-a537-3107e68eed4a",
         "columns": [
           {
             "name": "DateKey",
             "dataType": "int64",
             "sourceColumn": "DateKey",
             "summarizeBy": "none",
-            "lineageTag": "2358661c-d5b3-4828-9498-87e935a55d89",
+            "lineageTag": "4b9b5296-a9fc-498a-a70e-96b1b0bbac6c",
             "formatString": "0",
             "isHidden": true
           },
@@ -515,7 +588,7 @@
             "dataType": "dateTime",
             "sourceColumn": "Date",
             "summarizeBy": "none",
-            "lineageTag": "407d5dfe-05d9-411e-a806-80abc2e56155",
+            "lineageTag": "053c3bb2-10e7-4e97-8837-6ba91a8ce10c",
             "formatString": "dd mmm yyyy",
             "isKey": true
           },
@@ -524,14 +597,14 @@
             "dataType": "string",
             "sourceColumn": "Day_Name",
             "summarizeBy": "none",
-            "lineageTag": "72799a8b-72a0-497f-b061-d0919926bf0a"
+            "lineageTag": "6e0ed1a6-f24b-4dab-96cb-4bd2c8a7ca54"
           },
           {
             "name": "Week",
             "dataType": "int64",
             "sourceColumn": "Week",
             "summarizeBy": "none",
-            "lineageTag": "b4a0b223-5842-4944-a41b-1120f790e8fa",
+            "lineageTag": "a70e556f-8dbd-4705-b962-1ac8a6185a22",
             "formatString": "0"
           },
           {
@@ -539,7 +612,7 @@
             "dataType": "int64",
             "sourceColumn": "Month",
             "summarizeBy": "none",
-            "lineageTag": "b17f12a4-e364-4bb1-a574-7ad49eac0e66",
+            "lineageTag": "830451d3-88d0-4b02-a3f1-792ed002d30b",
             "formatString": "0"
           },
           {
@@ -547,7 +620,7 @@
             "dataType": "int64",
             "sourceColumn": "Year",
             "summarizeBy": "none",
-            "lineageTag": "b5e1ae9f-199f-433f-ad4f-e1036860740d",
+            "lineageTag": "d4c8e723-4213-4fac-b648-b4a9741bb1f2",
             "formatString": "0"
           }
         ],
@@ -565,14 +638,14 @@
       },
       {
         "name": "Fact_Batch",
-        "lineageTag": "e3424197-eb4c-4a87-9058-17b846989b51",
+        "lineageTag": "44bcd369-d8ea-459d-a50b-6931a96e9eb0",
         "columns": [
           {
             "name": "BatchID",
             "dataType": "int64",
             "sourceColumn": "BatchID",
             "summarizeBy": "none",
-            "lineageTag": "c17cc6c3-f4e5-4688-8d78-f60c1551f1d5",
+            "lineageTag": "4fb398ce-3e1f-4816-8e31-3957b7ac079f",
             "formatString": "0"
           },
           {
@@ -580,7 +653,7 @@
             "dataType": "string",
             "sourceColumn": "ProductID",
             "summarizeBy": "none",
-            "lineageTag": "e5d71b73-ecbb-4f95-a447-3030de8b0bd2",
+            "lineageTag": "15b300eb-2d66-462e-9743-0225ef25e0b6",
             "isHidden": true
           },
           {
@@ -588,7 +661,7 @@
             "dataType": "int64",
             "sourceColumn": "OperatorID",
             "summarizeBy": "none",
-            "lineageTag": "1e0ba097-fa87-4ad9-9f43-edb35c7f8f39",
+            "lineageTag": "c9f33a02-aa56-414a-ac65-8ec3ca2293d0",
             "formatString": "0",
             "isHidden": true
           },
@@ -597,7 +670,7 @@
             "dataType": "int64",
             "sourceColumn": "DateKey",
             "summarizeBy": "none",
-            "lineageTag": "793aed89-8a1e-4b1f-b3ba-d7c4ee559c4b",
+            "lineageTag": "31ba60be-14f0-4903-b1c7-d7199b0dbc50",
             "formatString": "0",
             "isHidden": true
           },
@@ -606,7 +679,7 @@
             "dataType": "dateTime",
             "sourceColumn": "Start_Time",
             "summarizeBy": "none",
-            "lineageTag": "d48251ef-0621-4bec-8a20-cde73fffbd3f",
+            "lineageTag": "4fbe619a-b17d-44cc-a244-fad74649faa8",
             "formatString": "HH:mm"
           },
           {
@@ -614,7 +687,7 @@
             "dataType": "dateTime",
             "sourceColumn": "End_Time",
             "summarizeBy": "none",
-            "lineageTag": "bb3623d5-c4bd-4e9e-973b-2f4f0e596114",
+            "lineageTag": "1757208a-d102-4ffb-8896-854d454e6118",
             "formatString": "HH:mm"
           },
           {
@@ -622,7 +695,7 @@
             "dataType": "int64",
             "sourceColumn": "Batch_Duration_Min",
             "summarizeBy": "sum",
-            "lineageTag": "01c78137-4b8c-4c55-b025-5c53540415bc",
+            "lineageTag": "02bcfefa-5413-4fde-9ee0-8f5d88f6c4a3",
             "formatString": "#,0"
           },
           {
@@ -630,7 +703,7 @@
             "dataType": "int64",
             "sourceColumn": "Total_Downtime_Min",
             "summarizeBy": "sum",
-            "lineageTag": "34686059-2b0b-4dc9-be2c-9a6cceab16c1",
+            "lineageTag": "191082bd-66a3-4c1c-999f-28fa20ed59a9",
             "formatString": "#,0"
           },
           {
@@ -638,7 +711,7 @@
             "dataType": "double",
             "sourceColumn": "Efficiency_Pct",
             "summarizeBy": "average",
-            "lineageTag": "246c62e6-c81a-420c-8598-a44fbd95124f",
+            "lineageTag": "2834229e-e8d1-42e9-b97c-26e6d35e192d",
             "formatString": "0.00"
           }
         ],
@@ -655,14 +728,14 @@
       },
       {
         "name": "Fact_Downtime",
-        "lineageTag": "e0ae5f7e-66f7-49e8-b4ce-430cb1f0ecb2",
+        "lineageTag": "c7e95f5d-fd93-4b4a-805f-ee0fd7ffcb3d",
         "columns": [
           {
             "name": "DowntimeID",
             "dataType": "int64",
             "sourceColumn": "DowntimeID",
             "summarizeBy": "none",
-            "lineageTag": "5a79bc54-41bd-41fd-87d8-73357179cb2f",
+            "lineageTag": "ac1fc39c-e8e8-4cdf-86d8-597c8a944510",
             "formatString": "0",
             "isHidden": true
           },
@@ -671,7 +744,7 @@
             "dataType": "int64",
             "sourceColumn": "BatchID",
             "summarizeBy": "none",
-            "lineageTag": "69498ee1-7c72-4e5e-b82b-101a4e0ae2e5",
+            "lineageTag": "96c1a418-9caa-4d98-bf60-2046a074543d",
             "formatString": "0",
             "isHidden": true
           },
@@ -680,7 +753,7 @@
             "dataType": "int64",
             "sourceColumn": "FactorID",
             "summarizeBy": "none",
-            "lineageTag": "e30e5653-ff7c-4b5d-afb1-f53a1be0b853",
+            "lineageTag": "11ec0c0a-6555-4a8b-bb7e-3ad5049a008a",
             "formatString": "0",
             "isHidden": true
           },
@@ -689,7 +762,7 @@
             "dataType": "int64",
             "sourceColumn": "Downtime_Minutes",
             "summarizeBy": "sum",
-            "lineageTag": "843a8a99-e914-4dcd-95c1-c541348b95a1",
+            "lineageTag": "a2f27c89-af28-403d-be07-a29338125225",
             "formatString": "#,0"
           }
         ],
@@ -705,15 +778,15 @@
         ]
       },
       {
-        "name": "Fact_Forecast_ML",
-        "lineageTag": "8b90a4c6-f316-4fa8-8dde-e0f892f3803e",
+        "name": "Fact_Forecast",
+        "lineageTag": "7341b168-082c-403e-be81-29ad172f5f2a",
         "columns": [
           {
             "name": "Forecast_Date",
             "dataType": "dateTime",
             "sourceColumn": "Forecast_Date",
             "summarizeBy": "none",
-            "lineageTag": "71190884-5ad9-4e83-a866-ef2a005465e9",
+            "lineageTag": "7a46093b-5e13-4410-a475-dda10cf2c085",
             "formatString": "dd mmm yyyy"
           },
           {
@@ -721,7 +794,7 @@
             "dataType": "string",
             "sourceColumn": "ProductID",
             "summarizeBy": "none",
-            "lineageTag": "97c2c504-ad1d-42ea-b10b-b5ca50f88151",
+            "lineageTag": "817e321a-4ee3-4652-926f-5fcf5c0f7efd",
             "isHidden": true
           },
           {
@@ -729,15 +802,31 @@
             "dataType": "double",
             "sourceColumn": "Expected_Downtime_Per_Batch",
             "summarizeBy": "average",
-            "lineageTag": "32eb0247-f578-4fcb-9e66-895c72a7e070",
+            "lineageTag": "34fee924-4b98-437e-8f81-87e17b75ea99",
             "formatString": "0.0"
+          },
+          {
+            "name": "Expected_Cycle_Min",
+            "dataType": "double",
+            "sourceColumn": "Expected_Cycle_Min",
+            "summarizeBy": "average",
+            "lineageTag": "36d2d838-f677-4fdd-9434-bb7968751bc6",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Available_Min",
+            "dataType": "int64",
+            "sourceColumn": "Available_Min",
+            "summarizeBy": "sum",
+            "lineageTag": "7849a581-7f69-471c-87bd-8a6e6c33a9f0",
+            "formatString": "0"
           },
           {
             "name": "Planned_Batches",
             "dataType": "int64",
             "sourceColumn": "Planned_Batches",
             "summarizeBy": "sum",
-            "lineageTag": "84ece913-9732-4749-892d-505be9cffc5e",
+            "lineageTag": "807d3641-7c17-4c93-ad1a-652384d53a65",
             "formatString": "0"
           },
           {
@@ -745,7 +834,78 @@
             "dataType": "int64",
             "sourceColumn": "Batches_If_No_Downtime",
             "summarizeBy": "sum",
-            "lineageTag": "022e4428-baae-4179-9305-3f9c9b9b49f6",
+            "lineageTag": "6a77c209-ff91-4591-9d84-758c950e2b21",
+            "formatString": "0"
+          },
+          {
+            "name": "Expected_Downtime_Day",
+            "dataType": "int64",
+            "sourceColumn": "Expected_Downtime_Day",
+            "summarizeBy": "sum",
+            "lineageTag": "b31b7fb0-e777-4084-8338-04ef127c4b79",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Method",
+            "dataType": "string",
+            "sourceColumn": "Method",
+            "summarizeBy": "none",
+            "lineageTag": "da078ece-bc7b-4e81-9fd1-11bd11a11391"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact_Forecast",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Sql.Database(SqlServer, SqlDatabase),\n    Data = Source{[Schema=\"dbo\", Item=\"Fact_Forecast\"]}[Data]\nin\n    Data"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fact_Forecast_ML",
+        "lineageTag": "1a7fc04d-2f94-4726-b388-49dd84776eae",
+        "columns": [
+          {
+            "name": "Forecast_Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Forecast_Date",
+            "summarizeBy": "none",
+            "lineageTag": "90797de3-b6a4-44c3-99fc-2b1f8ffe7f7d",
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "ProductID",
+            "dataType": "string",
+            "sourceColumn": "ProductID",
+            "summarizeBy": "none",
+            "lineageTag": "2f50c2e0-d3e6-4883-95ab-58cab71ca163",
+            "isHidden": true
+          },
+          {
+            "name": "Expected_Downtime_Per_Batch",
+            "dataType": "double",
+            "sourceColumn": "Expected_Downtime_Per_Batch",
+            "summarizeBy": "average",
+            "lineageTag": "18c1ac81-753c-4040-9db5-7ab1d3118c2f",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Planned_Batches",
+            "dataType": "int64",
+            "sourceColumn": "Planned_Batches",
+            "summarizeBy": "sum",
+            "lineageTag": "059aca39-0a02-4f88-9f4e-57d5e89b18ed",
+            "formatString": "0"
+          },
+          {
+            "name": "Batches_If_No_Downtime",
+            "dataType": "int64",
+            "sourceColumn": "Batches_If_No_Downtime",
+            "summarizeBy": "sum",
+            "lineageTag": "f3552a37-574b-4298-b0c3-91e885fc609f",
             "formatString": "0"
           },
           {
@@ -753,7 +913,7 @@
             "dataType": "int64",
             "sourceColumn": "Batches_Lost",
             "summarizeBy": "sum",
-            "lineageTag": "e22e108b-83f4-4f7d-bdd4-c6fb4e6c2882",
+            "lineageTag": "b973f238-1e6e-457e-b051-0adf48015ae2",
             "formatString": "0"
           },
           {
@@ -761,7 +921,7 @@
             "dataType": "string",
             "sourceColumn": "Model",
             "summarizeBy": "none",
-            "lineageTag": "0abf4739-020f-47b7-a19a-0b370e9f300f"
+            "lineageTag": "2b3f6172-498d-4b61-a294-5b3329ba5c7b"
           }
         ],
         "partitions": [
@@ -777,14 +937,14 @@
       },
       {
         "name": "Fact_Forecast_ML_30Day",
-        "lineageTag": "53488471-0d3c-4c51-ac2f-a0daa09851ec",
+        "lineageTag": "cbb10138-7f78-4f08-9be8-c964b6db69d5",
         "columns": [
           {
             "name": "Forecast_Date",
             "dataType": "dateTime",
             "sourceColumn": "Forecast_Date",
             "summarizeBy": "none",
-            "lineageTag": "710cb826-dc1b-49c0-a7fe-f214022b2329",
+            "lineageTag": "7f1eb7e3-6704-4b2a-bd68-381d7bf60859",
             "formatString": "dd mmm"
           },
           {
@@ -792,14 +952,14 @@
             "dataType": "string",
             "sourceColumn": "Day_Name",
             "summarizeBy": "none",
-            "lineageTag": "56144c18-2151-41c1-b6c3-0def84e145d4"
+            "lineageTag": "38554f3d-e3f5-4ee6-b363-01e24cac5748"
           },
           {
             "name": "ProductID",
             "dataType": "string",
             "sourceColumn": "ProductID",
             "summarizeBy": "none",
-            "lineageTag": "fd2012c6-c52f-4a25-a719-9778b51d30d7",
+            "lineageTag": "bbc067c0-3777-4b7c-aa90-07a4005fdeb6",
             "isHidden": true
           },
           {
@@ -807,7 +967,7 @@
             "dataType": "double",
             "sourceColumn": "Expected_Downtime_Per_Batch",
             "summarizeBy": "average",
-            "lineageTag": "e8c4c460-768f-4056-9acf-1a4486d82f72",
+            "lineageTag": "114ff963-418d-4440-9ba8-a94dbd4df026",
             "formatString": "0.0"
           },
           {
@@ -815,7 +975,7 @@
             "dataType": "int64",
             "sourceColumn": "Planned_Batches",
             "summarizeBy": "sum",
-            "lineageTag": "7c485cad-5d62-4c0f-a3d8-cbf49a98b4b6",
+            "lineageTag": "249c7af9-9aed-49b2-80e0-864fd9807b9b",
             "formatString": "0"
           },
           {
@@ -823,7 +983,7 @@
             "dataType": "int64",
             "sourceColumn": "Batches_If_No_Downtime",
             "summarizeBy": "sum",
-            "lineageTag": "55be7ab0-4c96-432f-8157-8989015e3132",
+            "lineageTag": "d7d72c30-bc69-47da-9e94-a252a99b155e",
             "formatString": "0"
           },
           {
@@ -831,7 +991,7 @@
             "dataType": "int64",
             "sourceColumn": "Batches_Lost",
             "summarizeBy": "sum",
-            "lineageTag": "d33aa9f9-89da-4906-84ce-1e1c1d343122",
+            "lineageTag": "9301be40-f623-4729-8373-d8b09ed79d92",
             "formatString": "0"
           },
           {
@@ -839,7 +999,7 @@
             "dataType": "int64",
             "sourceColumn": "Expected_Downtime_Day",
             "summarizeBy": "sum",
-            "lineageTag": "65158136-c370-4076-be18-b7d0f9b451b2",
+            "lineageTag": "e0e5fb8c-afbc-4cff-b7c1-8bc25b89e62b",
             "formatString": "#,0"
           },
           {
@@ -847,7 +1007,7 @@
             "dataType": "string",
             "sourceColumn": "Model",
             "summarizeBy": "none",
-            "lineageTag": "48c01559-a9c2-4004-a44e-b7c067474b80"
+            "lineageTag": "0097b00e-17f3-46fd-9156-6fbb3a3a17db"
           }
         ],
         "partitions": [
@@ -863,14 +1023,14 @@
       },
       {
         "name": "Fact_Forecast_ML_Operator",
-        "lineageTag": "863b03fe-496c-4fb8-867c-a5306e74da79",
+        "lineageTag": "57be95f0-33af-4ac6-b40b-17ae91d2a70c",
         "columns": [
           {
             "name": "Forecast_Date",
             "dataType": "dateTime",
             "sourceColumn": "Forecast_Date",
             "summarizeBy": "none",
-            "lineageTag": "4236e90c-da4e-4a63-84cc-50a243d3a762",
+            "lineageTag": "ce925c03-9700-44f0-9e99-a39abc5856b0",
             "formatString": "dd mmm yyyy"
           },
           {
@@ -878,7 +1038,7 @@
             "dataType": "string",
             "sourceColumn": "Operator_Name",
             "summarizeBy": "none",
-            "lineageTag": "276e360a-862d-48dd-a2c9-fe0a7484b84d",
+            "lineageTag": "d956cbd9-cfd8-40c0-81f8-7b3e372755e0",
             "isHidden": true
           },
           {
@@ -886,7 +1046,7 @@
             "dataType": "string",
             "sourceColumn": "Shift",
             "summarizeBy": "none",
-            "lineageTag": "4ab2e2a6-122d-45e7-bba8-c5fdb68bcdad",
+            "lineageTag": "582c7513-38fa-4205-9c32-66949ada5498",
             "isHidden": true
           },
           {
@@ -894,14 +1054,14 @@
             "dataType": "string",
             "sourceColumn": "Planned_Product",
             "summarizeBy": "none",
-            "lineageTag": "87f6d7ac-28e8-4d07-b896-45c63690ab6e"
+            "lineageTag": "b2481e1f-e51c-404a-a753-b027a5901a77"
           },
           {
             "name": "Expected_Downtime_Per_Batch",
             "dataType": "double",
             "sourceColumn": "Expected_Downtime_Per_Batch",
             "summarizeBy": "average",
-            "lineageTag": "3d374d46-ba73-40f1-aec7-41c486d4020d",
+            "lineageTag": "be0c3ce6-3d5b-4dfc-be39-0c25054a6a32",
             "formatString": "0.0"
           },
           {
@@ -909,7 +1069,7 @@
             "dataType": "int64",
             "sourceColumn": "Planned_Batches",
             "summarizeBy": "sum",
-            "lineageTag": "5de1de1f-1957-4e1d-a262-0507463b4f7a",
+            "lineageTag": "f4da640e-9773-4c06-b7cb-adb5aaaf414a",
             "formatString": "0"
           }
         ],
@@ -926,21 +1086,21 @@
       },
       {
         "name": "ML_Model_Comparison",
-        "lineageTag": "e22ab1d8-ae01-4364-a92c-17c9138be672",
+        "lineageTag": "02124ba7-e08c-4114-b8a3-0dea237116c8",
         "columns": [
           {
             "name": "Model",
             "dataType": "string",
             "sourceColumn": "Model",
             "summarizeBy": "none",
-            "lineageTag": "44901551-88b9-4321-83cd-c570d04d14d5"
+            "lineageTag": "85ed00a2-b414-4a1a-9702-2eea2f20799d"
           },
           {
             "name": "MAE_Test",
             "dataType": "double",
             "sourceColumn": "MAE_Test",
             "summarizeBy": "average",
-            "lineageTag": "badbc809-6675-48d9-ad3f-bebf607861de",
+            "lineageTag": "183c5e8e-3e2f-429f-833b-073cd939ce7d",
             "formatString": "0.0"
           },
           {
@@ -948,7 +1108,7 @@
             "dataType": "double",
             "sourceColumn": "RMSE_Test",
             "summarizeBy": "average",
-            "lineageTag": "93ccbd24-7f67-4955-9681-b43a01c17cf4",
+            "lineageTag": "acde8f0d-a597-43fa-9826-173ad0b5c22c",
             "formatString": "0.0"
           },
           {
@@ -956,7 +1116,7 @@
             "dataType": "double",
             "sourceColumn": "MAE_Real_38",
             "summarizeBy": "average",
-            "lineageTag": "779793cb-e9b8-4481-86b4-08be680aba93",
+            "lineageTag": "134f1b27-06f0-4f40-bb8b-83600910c709",
             "formatString": "0.0"
           },
           {
@@ -964,7 +1124,7 @@
             "dataType": "boolean",
             "sourceColumn": "Is_Best",
             "summarizeBy": "none",
-            "lineageTag": "747e3b6f-56c9-42b0-b31f-106407193ef4"
+            "lineageTag": "8af1a5ce-3a5d-4bb5-9e1f-c09c226f1d5a"
           }
         ],
         "partitions": [
@@ -980,7 +1140,7 @@
       },
       {
         "name": "Available Hours",
-        "lineageTag": "b7aa7276-7799-41ed-8346-282325809ad1",
+        "lineageTag": "1816d884-2002-43d5-86ff-6c4260b0de68",
         "columns": [
           {
             "type": "calculatedTableColumn",
@@ -991,7 +1151,7 @@
             "sourceColumn": "[Value]",
             "formatString": "0",
             "summarizeBy": "none",
-            "lineageTag": "99a0abd1-4ac4-4ba6-9502-64dd17c14146"
+            "lineageTag": "f80c2aee-bd6c-4fee-beda-c1595a0281e8"
           }
         ],
         "partitions": [
@@ -1007,7 +1167,7 @@
       },
       {
         "name": "Downtime Reduction",
-        "lineageTag": "e2e6e20c-03ef-49a9-8674-9bdebf7879ba",
+        "lineageTag": "3258f63e-3830-41ee-bc46-38cda71988bb",
         "columns": [
           {
             "type": "calculatedTableColumn",
@@ -1018,7 +1178,7 @@
             "sourceColumn": "[Value]",
             "formatString": "0",
             "summarizeBy": "none",
-            "lineageTag": "889476ce-9b08-45c1-a53e-2499b9ea12a3"
+            "lineageTag": "d051c76e-cb57-4dd4-b0c9-030845c5c53a"
           }
         ],
         "partitions": [
@@ -1035,56 +1195,63 @@
     ],
     "relationships": [
       {
-        "name": "69061f14-3216-40cd-8cf1-7f82272fd6ea",
+        "name": "a2fe27fb-bcf3-463e-81cf-b5a128120a80",
         "fromTable": "Fact_Batch",
         "fromColumn": "ProductID",
         "toTable": "Dim_Product",
         "toColumn": "ProductID"
       },
       {
-        "name": "b76ba677-7195-4f10-aecf-e06c9daf9e22",
+        "name": "40af0fab-d950-4367-963c-0d501d85a9b2",
         "fromTable": "Fact_Batch",
         "fromColumn": "OperatorID",
         "toTable": "Dim_Operator",
         "toColumn": "OperatorID"
       },
       {
-        "name": "2fcc5d92-1929-4145-870e-74e73494a7cd",
+        "name": "14a3469d-cadf-44b7-b479-da5bd96be21e",
         "fromTable": "Fact_Batch",
         "fromColumn": "DateKey",
         "toTable": "Dim_Date",
         "toColumn": "DateKey"
       },
       {
-        "name": "1c6c429d-44cc-4173-9297-0cc492338ea8",
+        "name": "d5dc2abb-6b1a-4676-9c7f-bcacd5f6bab8",
         "fromTable": "Fact_Downtime",
         "fromColumn": "BatchID",
         "toTable": "Fact_Batch",
         "toColumn": "BatchID"
       },
       {
-        "name": "3c17b7af-0fc5-4274-ac62-0d2923cd5bb1",
+        "name": "2aaa30d4-c924-451e-a77f-ae98c30f8f9c",
         "fromTable": "Fact_Downtime",
         "fromColumn": "FactorID",
         "toTable": "Dim_DowntimeFactor",
         "toColumn": "FactorID"
       },
       {
-        "name": "16e58852-bbac-411c-bf65-d6350b74af57",
+        "name": "87f58f55-54bb-4df4-abcd-26b065e0030b",
+        "fromTable": "Fact_Forecast",
+        "fromColumn": "ProductID",
+        "toTable": "Dim_Product",
+        "toColumn": "ProductID"
+      },
+      {
+        "name": "33fefae8-54fd-4377-88e7-d8694e15707d",
         "fromTable": "Fact_Forecast_ML",
         "fromColumn": "ProductID",
         "toTable": "Dim_Product",
         "toColumn": "ProductID"
       },
       {
-        "name": "60e90d1c-1b07-4246-a073-87a61ce6574b",
+        "name": "d1f95ecd-883a-4e55-bb6d-aab3665ec4ce",
         "fromTable": "Fact_Forecast_ML_30Day",
         "fromColumn": "ProductID",
         "toTable": "Dim_Product",
         "toColumn": "ProductID"
       },
       {
-        "name": "9dae28bf-0d13-4170-96d3-62c408b2e43b",
+        "name": "d10fe49b-184e-4352-a447-adfbd65f8a3d",
         "fromTable": "Fact_Forecast_ML_Operator",
         "fromColumn": "Operator_Name",
         "toTable": "Dim_Operator",
@@ -1095,7 +1262,7 @@
       {
         "name": "SqlServer",
         "kind": "m",
-        "lineageTag": "cafa7acd-6d92-42fd-8d12-067f9f0b6e67",
+        "lineageTag": "299532e4-28fc-4845-b525-81a6d7e270c6",
         "expression": "\"localhost\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
         "annotations": [
           {
@@ -1107,7 +1274,7 @@
       {
         "name": "SqlDatabase",
         "kind": "m",
-        "lineageTag": "950301f4-2787-4922-b9a4-14a1e9cc7f06",
+        "lineageTag": "df0fb180-e220-4a16-9c88-29a472a3008f",
         "expression": "\"ManufacturingDowntime\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
         "annotations": [
           {
@@ -1124,7 +1291,7 @@
       },
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"SqlServer\", \"SqlDatabase\", \"Dim_Product\", \"Dim_Operator\", \"Dim_DowntimeFactor\", \"Dim_Date\", \"Fact_Batch\", \"Fact_Downtime\", \"Fact_Forecast_ML\", \"Fact_Forecast_ML_30Day\", \"Fact_Forecast_ML_Operator\", \"ML_Model_Comparison\"]"
+        "value": "[\"SqlServer\", \"SqlDatabase\", \"Dim_Product\", \"Dim_Operator\", \"Dim_DowntimeFactor\", \"Dim_Date\", \"Fact_Batch\", \"Fact_Downtime\", \"Fact_Forecast\", \"Fact_Forecast_ML\", \"Fact_Forecast_ML_30Day\", \"Fact_Forecast_ML_Operator\", \"ML_Model_Comparison\"]"
       }
     ]
   }

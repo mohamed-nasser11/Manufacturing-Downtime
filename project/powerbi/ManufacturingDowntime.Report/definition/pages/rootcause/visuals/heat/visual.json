@@ -3,9 +3,9 @@
   "name": "heat",
   "position": {
     "x": 24,
-    "y": 496,
+    "y": 472,
     "z": 8000,
-    "height": 208,
+    "height": 232,
     "width": 520,
     "tabOrder": 8000
   },
@@ -153,6 +153,19 @@
             }
           }
         }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -169,7 +182,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Operator x category (minutes)'"
+                  "Value": "'Operator x category (minutes, darker = more)'"
                 }
               }
             }

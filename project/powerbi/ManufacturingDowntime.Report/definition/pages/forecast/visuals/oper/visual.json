@@ -4,10 +4,10 @@
   "position": {
     "x": 1012,
     "y": 498,
-    "z": 14000,
+    "z": 15000,
     "height": 206,
     "width": 244,
-    "tabOrder": 14000
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -168,7 +168,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Batches by operator'"
+                  "Value": "'Batches in 30 days if this operator runs the line'"
                 }
               }
             }

@@ -200,7 +200,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Model accuracy: average error per batch (min, lower is better)'"
+                  "Value": "'Model error per batch (min, lower = better)'"
                 }
               }
             }

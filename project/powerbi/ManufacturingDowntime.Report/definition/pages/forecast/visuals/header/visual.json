@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "4 Sep - 3 Oct 2024  |  26 working days  |  machine learning forecast",
+                    "value": "4 Sep - 3 Oct 2024  |  26 working days  |  ML model: Linear Regression",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",

@@ -3,9 +3,9 @@
   "name": "nav_t",
   "position": {
     "x": 584,
-    "y": 36,
+    "y": 28,
     "z": 3000,
-    "height": 52,
+    "height": 66,
     "width": 640,
     "tabOrder": 3000
   },

@@ -5,8 +5,8 @@
     "overview",
     "rootcause",
     "operators",
-    "forecast",
-    "batch"
+    "nextday",
+    "forecast"
   ],
   "activePageName": "home"
 }

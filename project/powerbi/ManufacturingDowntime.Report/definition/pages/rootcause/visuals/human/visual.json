@@ -3,9 +3,9 @@
   "name": "human",
   "position": {
     "x": 560,
-    "y": 496,
+    "y": 472,
     "z": 9000,
-    "height": 208,
+    "height": 232,
     "width": 696,
     "tabOrder": 9000
   },
@@ -147,6 +147,19 @@
                       "Value": "'#0B3C8C'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }

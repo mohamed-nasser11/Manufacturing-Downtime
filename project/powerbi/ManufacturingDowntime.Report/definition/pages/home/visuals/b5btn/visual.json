@@ -204,7 +204,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'batch'"
+                  "Value": "'forecast'"
                 }
               }
             }

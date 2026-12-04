@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "_Measures.No-Downtime Batches 30 Days",
-              "nativeQueryRef": "No-Downtime Batches 30 Days"
+              "nativeQueryRef": "No-Downtime Batches 30 Days",
+              "displayName": "If no downtime"
             },
             {
               "field": {
@@ -60,7 +61,8 @@
                 }
               },
               "queryRef": "_Measures.Planned Batches 30 Days",
-              "nativeQueryRef": "Planned Batches 30 Days"
+              "nativeQueryRef": "Planned Batches 30 Days",
+              "displayName": "Planned"
             }
           ]
         }

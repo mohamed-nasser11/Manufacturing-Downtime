@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Who and what needs improvement?  Red = needs attention",
+                    "value": "Who and what needs improvement?",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",
